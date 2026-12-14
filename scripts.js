@@ -232,7 +232,7 @@ const renderService = (serviceKey, categoryIndex = 0) => {
         indicator.textContent = isSelected ? '✓' : '+';
         selectButton.appendChild(indicator);
         row.classList.toggle('is-selected', isSelected);
-        selectButton.addEventListener('click', () => {
+        const toggleFoodSelection = () => {
           const willSelect = !selectedFoods.has(item.name);
           if (willSelect) {
             selectedFoods.add(item.name);
@@ -245,6 +245,14 @@ const renderService = (serviceKey, categoryIndex = 0) => {
           indicator.textContent = willSelect ? '✓' : '+';
           updateMenuSelectionSummary();
           menuSelectionHint.textContent = 'Elegí al menos una opción del menú.';
+        };
+        row.addEventListener('click', (event) => {
+          if (event.target.closest('button')) return;
+          toggleFoodSelection();
+        });
+        selectButton.addEventListener('click', (event) => {
+          event.stopPropagation();
+          toggleFoodSelection();
         });
         row.appendChild(selectButton);
       }
@@ -395,11 +403,10 @@ const plannerService = document.getElementById('plannerService');
 const eventDateLabel = document.getElementById('eventDateLabel');
 const eventTimeFields = document.getElementById('eventTimeFields');
 const eventStartTime = document.getElementById('eventStartTime');
-const eventStartPeriod = document.getElementById('eventStartPeriod');
 const eventEndTime = document.getElementById('eventEndTime');
-const eventEndPeriod = document.getElementById('eventEndPeriod');
 const guestCountLabel = document.getElementById('guestCountLabel');
 const eventTypeField = document.getElementById('eventTypeField');
+const mealTimesField = document.getElementById('mealTimesField');
 const mealTimeOptions = eventPlanner.querySelectorAll('input[name="mealTimes"]');
 const eventLocation = document.getElementById('eventLocation');
 const eventLocationLabel = document.getElementById('eventLocationLabel');
@@ -409,6 +416,7 @@ const eventPlannerSubmit = document.getElementById('eventPlannerSubmit');
 const menuSelectionHint = document.getElementById('menuSelectionHint');
 const menuSelectionToggle = document.getElementById('menuSelectionToggle');
 const menuSelectionSummary = document.getElementById('menuSelectionSummary');
+const menuSelectionPreview = document.getElementById('menuSelectionPreview');
 const eventBeverageField = document.getElementById('eventBeverageField');
 const beverageMenu = document.getElementById('beverageMenu');
 const beverageSelectionGrid = document.getElementById('beverageSelectionGrid');
@@ -447,6 +455,13 @@ const updateMenuSelectionSummary = () => {
   } else {
     menuSelectionSummary.textContent = `${selectedCount} ${selectedCount === 1 ? 'opción seleccionada' : 'opciones seleccionadas'}`;
   }
+  const selectedItems = Array.from(selectedFoods, (name) => {
+    const item = document.createElement('li');
+    item.textContent = name;
+    return item;
+  });
+  menuSelectionPreview.replaceChildren(...selectedItems);
+  menuSelectionPreview.hidden = selectedCount === 0;
 };
 
 const openMenuSelection = () => {
@@ -517,14 +532,13 @@ const openEventPlanner = (plannerType = 'eventos') => {
   eventTimeFields.hidden = isViandas;
   eventStartTime.disabled = isViandas;
   eventStartTime.required = !isViandas;
-  eventStartPeriod.disabled = isViandas;
   eventEndTime.disabled = isViandas;
   eventEndTime.required = !isViandas;
-  eventEndPeriod.disabled = isViandas;
   eventStartTime.setCustomValidity('');
   eventEndTime.setCustomValidity('');
   guestCountLabel.textContent = isViandas ? 'Cantidad de viandas' : 'Cantidad de comensales';
   eventTypeField.hidden = isViandas;
+  mealTimesField.hidden = isViandas;
   eventBeverageField.hidden = isViandas;
   eventLocationLabel.textContent = isViandas ? 'Lugar o dirección de entrega' : 'Localidad o lugar del evento';
   eventDetailsLabel.textContent = isViandas
@@ -592,34 +606,14 @@ mealTimeOptions.forEach((option) => option.addEventListener('change', () => {
 
 const validateEventTimes = () => {
   eventEndTime.setCustomValidity('');
-  if (!eventTimeFields.hidden && eventStartTime.value && eventEndTime.value) {
-    const startMinutes = getEventTimeMinutes(eventStartTime.value, eventStartPeriod.value);
-    const endMinutes = getEventTimeMinutes(eventEndTime.value, eventEndPeriod.value);
-    if (endMinutes === startMinutes) {
-      eventEndTime.setCustomValidity('La hora de cierre debe ser distinta de la hora de inicio.');
-    }
+  if (!eventTimeFields.hidden && eventStartTime.value && eventEndTime.value
+      && eventStartTime.value === eventEndTime.value) {
+    eventEndTime.setCustomValidity('La hora de cierre debe ser distinta de la hora de inicio.');
   }
-};
-
-const getEventTimeMinutes = (time, period) => {
-  const [inputHour, minutes] = time.split(':').map(Number);
-  const hour = period
-    ? (inputHour % 12) + (period === 'PM' ? 12 : 0)
-    : inputHour;
-  return hour * 60 + minutes;
-};
-
-const formatEventTime = (time, period) => {
-  if (!period) return time;
-  const [inputHour, minutes] = time.split(':').map(Number);
-  const hour = inputHour % 12 || 12;
-  return `${hour}:${String(minutes).padStart(2, '0')} ${period}`;
 };
 
 eventStartTime.addEventListener('input', validateEventTimes);
 eventEndTime.addEventListener('input', validateEventTimes);
-eventStartPeriod.addEventListener('change', validateEventTimes);
-eventEndPeriod.addEventListener('change', validateEventTimes);
 beverageServiceOptions.forEach((option) => option.addEventListener('change', () => {
   updatePlannerToggleStyles(beverageServiceOptions);
   const wantsBeverages = option.value === 'yes' && option.checked;
@@ -705,12 +699,14 @@ eventPlanner.addEventListener('submit', (event) => {
       : 'Hola, quisiera consultar por un evento.',
     `${plannerType === 'Viandas' ? 'Fecha de entrega' : 'Fecha'}: ${formattedDate}`,
     ...(plannerType === 'Viandas' ? [] : [
-      `Hora de inicio: ${formatEventTime(formData.get('eventStartTime'), formData.get('eventStartPeriod'))}`,
-      `Hora de cierre: ${formatEventTime(formData.get('eventEndTime'), formData.get('eventEndPeriod'))}`,
+      `Hora de inicio: ${formData.get('eventStartTime')}`,
+      `Hora de cierre: ${formData.get('eventEndTime')}`,
     ]),
     `${plannerType === 'Viandas' ? 'Cantidad de viandas' : 'Cantidad de comensales'}: ${guests}`,
     `Lugar o dirección: ${eventLocation}`,
-    `Momento/s del servicio: ${mealTimes.length ? mealTimes.join(', ') : 'A definir'}`,
+    ...(plannerType === 'Viandas' ? [] : [
+      `Momento/s del servicio: ${mealTimes.length ? mealTimes.join(', ') : 'A definir'}`,
+    ]),
     ...(plannerType === 'Viandas' ? [] : [
       `Tipo de evento: ${eventType}`,
       `Servicio de bebidas: ${wantsBeverages ? 'Sí' : 'No'}`,
@@ -721,7 +717,7 @@ eventPlanner.addEventListener('submit', (event) => {
     'Comidas seleccionadas:',
     ...selectedMenuText,
     ...optionalDetails,
-    '¿Podrían contactarme para conversar sobre una propuesta? Gracias.',
+    'Gracias.',
   ].join('\n');
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
@@ -736,6 +732,12 @@ const quickNav = document.getElementById('quickNav');
 const quickNavToggle = document.getElementById('quickNavToggle');
 const quickNavLinks = document.getElementById('quickNavLinks');
 const quickNavIcon = quickNavToggle.querySelector('.quick-nav-icon');
+
+if (window.matchMedia('(max-width: 768px)').matches) {
+  quickNav.classList.add('is-collapsed');
+  quickNavToggle.setAttribute('aria-expanded', 'false');
+  quickNavIcon.textContent = '▼';
+}
 
 const updateQuickNav = () => {
   const shouldShow = window.scrollY > hero.offsetHeight - 120;

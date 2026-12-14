@@ -688,6 +688,8 @@ html[data-theme="dark"] .service-card.is-button-hover:hover {
 
 .service-modal-item.is-selectable {
   grid-template-columns: 100px minmax(0, 1fr) 44px;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
 .service-modal-item.is-selected {
@@ -697,8 +699,8 @@ html[data-theme="dark"] .service-card.is-button-hover:hover {
 
 .service-menu-select {
   display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   place-items: center;
   border: 1px solid currentColor;
   border-radius: 50%;
@@ -707,15 +709,35 @@ html[data-theme="dark"] .service-card.is-button-hover:hover {
   font-size: 1.25rem;
   font-weight: 700;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-.service-menu-select:hover,
-.service-menu-select:focus-visible,
 .service-menu-select[aria-pressed="true"] {
   background-color: var(--primary-color);
   color: var(--white);
-  transform: scale(1.05);
+}
+
+.service-menu-select:focus-visible {
+  outline: 3px solid rgba(227, 6, 32, 0.4);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-menu-select:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+    transform: scale(1.05);
+  }
+}
+
+@media (pointer: coarse) {
+  .service-menu-select,
+  .beverage-choice,
+  .meal-time-option,
+  .service-modal-item.is-selectable {
+    transition: none;
+  }
 }
 
 .service-modal-item-media {
@@ -1175,10 +1197,7 @@ html[data-theme="dark"] .service-card.is-button-hover:hover {
 }
 
 .event-time-entry {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 105px;
-  align-items: end;
-  gap: 0.5rem;
+  display: block;
 }
 
 .event-time-entry > .event-planner-field:first-child label {
@@ -1349,6 +1368,21 @@ html[data-theme="dark"] .service-card.is-button-hover:hover {
   text-align: right;
 }
 
+.menu-selection-preview {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.menu-selection-preview[hidden] {
+  display: none;
+}
+
+.menu-selection-preview li + li {
+  margin-top: 0.15rem;
+}
+
 .meal-times-fieldset {
   display: grid;
   gap: 0.75rem;
@@ -1389,13 +1423,16 @@ html[data-theme="dark"] .service-card.is-button-hover:hover {
   font-weight: 600;
   text-align: center;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
-.meal-time-option:hover {
-  border-color: var(--primary-color);
-  box-shadow: 0 5px 14px rgba(227, 6, 32, 0.12);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .meal-time-option:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 5px 14px rgba(227, 6, 32, 0.12);
+    transform: translateY(-1px);
+  }
 }
 
 .meal-time-option.is-selected {
@@ -1421,6 +1458,7 @@ html[data-theme="dark"] .service-card.is-button-hover:hover {
   font-weight: 700;
   text-align: left;
   cursor: pointer;
+  touch-action: manipulation;
   transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
@@ -1644,8 +1682,6 @@ html[data-theme="dark"] .service-modal-item.is-selected {
   background-color: #33272a;
 }
 
-html[data-theme="dark"] .service-menu-select:hover,
-html[data-theme="dark"] .service-menu-select:focus-visible,
 html[data-theme="dark"] .service-menu-select[aria-pressed="true"] {
   background-color: var(--primary-color);
   color: var(--white);
@@ -1670,6 +1706,34 @@ html[data-theme="dark"] .service-menu-select[aria-pressed="true"] {
 }
 
 @media (max-width: 768px) {
+  .service-modal {
+    padding: 0.75rem;
+  }
+
+  .service-modal-panel {
+    max-height: 88vh;
+    max-height: 88dvh;
+    padding: 0.75rem;
+  }
+
+  .service-modal-copy {
+    padding: 3rem 0 3.5rem;
+  }
+
+  .service-modal-items {
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .service-modal-category {
+    gap: 0.5rem;
+  }
+
+  .service-modal-category-title {
+    padding: 0.6rem 0.75rem;
+    font-size: 1.2rem;
+  }
+
   .navbar {
     flex-direction: column;
     padding: 1rem;
@@ -1719,12 +1783,13 @@ html[data-theme="dark"] .service-menu-select[aria-pressed="true"] {
   }
 
   .service-modal-item {
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.5rem;
   }
 
   .service-modal-item.is-selectable {
-    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-columns: 64px minmax(0, 1fr);
   }
 
   .service-menu-select {
@@ -1733,7 +1798,7 @@ html[data-theme="dark"] .service-menu-select[aria-pressed="true"] {
   }
 
   .service-modal-copy {
-    padding: 3.75rem 0 4.75rem;
+    padding: 3rem 0 3.5rem;
   }
 
   .service-modal-arrow {

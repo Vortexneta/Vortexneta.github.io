@@ -260,34 +260,17 @@
             <div class="event-planner-field event-planner-field-full" id="eventTimeFields">
               <fieldset class="event-time-fieldset">
                 <legend>Horario del evento <span aria-hidden="true">*</span></legend>
-                <p class="menu-selection-hint">Usá formato de 24 horas o indicá AM/PM si preferís horario de 12 horas.</p>
                 <div class="event-time-options">
                   <div class="event-time-entry">
                     <div class="event-planner-field">
                       <label for="eventStartTime">Hora de inicio <span aria-hidden="true">*</span></label>
                       <input id="eventStartTime" name="eventStartTime" type="time" required>
                     </div>
-                    <div class="event-planner-field">
-                      <label for="eventStartPeriod">AM/PM <span class="field-optional">(opcional)</span></label>
-                      <select id="eventStartPeriod" name="eventStartPeriod">
-                        <option value="">—</option>
-                        <option value="AM">AM</option>
-                        <option value="PM">PM</option>
-                      </select>
-                    </div>
                   </div>
                   <div class="event-time-entry">
                     <div class="event-planner-field">
                       <label for="eventEndTime">Hora de cierre <span aria-hidden="true">*</span></label>
                       <input id="eventEndTime" name="eventEndTime" type="time" required>
-                    </div>
-                    <div class="event-planner-field">
-                      <label for="eventEndPeriod">AM/PM <span class="field-optional">(opcional)</span></label>
-                      <select id="eventEndPeriod" name="eventEndPeriod">
-                        <option value="">—</option>
-                        <option value="AM">AM</option>
-                        <option value="PM">PM</option>
-                      </select>
                     </div>
                   </div>
                 </div>
@@ -344,6 +327,7 @@
                   <span>Elegir comidas del menú</span>
                   <span aria-hidden="true">→</span>
                 </button>
+                <ul class="menu-selection-preview" id="menuSelectionPreview" aria-label="Comidas seleccionadas hasta ahora" aria-live="polite" hidden></ul>
               </div>
             </div>
             <div class="event-planner-field event-planner-field-full" id="eventBeverageField">
