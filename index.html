@@ -39,25 +39,11 @@
   <section class="hero">
     <div class="hero-content">
       <h2>Gastronomía inolvidable para tus momentos especiales</h2>
-      <p>Nos encargamos del menú de tu casamiento, cumpleaños o evento corporativo con la mejor calidad y dedicación.</p>
+      <p>Nos encargamos del evento con la mejor calidad y dedicación.</p>
       <div class="hero-buttons">
         <a href="#contacto" class="btn btn-primary">Solicitar Presupuesto</a>
         <a href="#servicios" class="btn btn-secondary">Ver Menús</a>
       </div>
-    </div>
-  </section>
-
-  <section class="event-planner-promo" aria-labelledby="eventPlannerPromoTitle">
-    <div class="event-planner-promo-content">
-      <div class="event-planner-promo-copy">
-        <p class="eyebrow">Tu celebración empieza acá</p>
-        <h2 id="eventPlannerPromoTitle">¿Estás organizando un evento?</h2>
-        <p>Contanos la fecha, cuántas personas asistirán y qué propuesta te interesa. Con esos datos preparamos tu consulta para continuar por WhatsApp.</p>
-      </div>
-      <button class="btn btn-whatsapp btn-plan-event open-event-planner" type="button" aria-haspopup="dialog" aria-controls="eventPlannerModal">
-        <span>Planificar mi evento</span>
-        <span aria-hidden="true">→</span>
-      </button>
     </div>
   </section>
 
@@ -78,36 +64,28 @@
   <section id="servicios" class="container">
     <h2 class="section-title">Nuestras Propuestas</h2>
     <div class="grid-cards">
-      
-      <article class="card service-card" data-service="menu" tabindex="0" role="button" aria-label="Ver detalles de Plato Principal">
-        <img src="imagenes/principales.jpg" alt="Plato principal">
-        <div class="card-body">
-          <h3>Plato Principal</h3>
-          <p>Opciones de plato principal pensadas para cada ocasión y adaptadas a tu evento.</p>
-        </div>
-      </article>
 
-      <article class="card service-card" data-service="salados" tabindex="0" role="button" aria-label="Ver detalles de Salados y Finger Food">
-        <img src="imagenes/salado.jpg" alt="Mesa de bocados salados y finger food">
+      <article class="card service-card" data-service="eventos" tabindex="0" role="button" aria-label="Ver detalles de servicios para eventos">
+        <img src="imagenes/principales.jpg" alt="Mesa con opciones gastronómicas para eventos">
         <div class="card-body">
-          <h3>Salados & Finger Food</h3>
-          <p>Selección de mini sándwiches, pinchos, empanadas y bocados calientes para compartir en recepciones y reuniones.</p>
-        </div>
-      </article>
-
-      <article class="card service-card" data-service="dulce" tabindex="0" role="button" aria-label="Ver detalles de Mesa Dulce y Pastelería">
-        <img src="imagenes/dulce.jpg" alt="Mesa Dulce">
-        <div class="card-body">
-          <h3>Mesa Dulce & Pastelería</h3>
-          <p>Brownies, tartas y bocados individuales decorados con merengue, chocolate y sabores caseros.</p>
+          <span class="service-card-label">Servicio para eventos</span>
+          <h3>Menu para eventos</h3>
+          <p>Soluciones gastronómicas integrales para cada tipo de celebración. Estas categorías pueden combinarse y personalizarse según la cantidad de invitados y el estilo del evento.</p>
+          <button class="btn btn-whatsapp open-event-planner" type="button" data-planner="eventos" aria-haspopup="dialog" aria-controls="eventPlannerModal">
+            Planificar evento
+          </button>
         </div>
       </article>
 
       <article class="card service-card" data-service="viandas" tabindex="0" role="button" aria-label="Ver detalles de Viandas">
         <img src="imagenes/viandas.jpg" alt="Viandas caseras">
         <div class="card-body">
+          <span class="service-card-label">Entrega de boxes</span>
           <h3>Viandas</h3>
-          <p>Boxes individuales con sándwiches, piezas de panadería, dulces y bebidas, listos para entregar y disfrutar.</p>
+          <p>Opciones prácticas y personalizadas para reuniones, oficinas, entregas y jornadas especiales.</p>
+          <button class="btn btn-whatsapp open-event-planner" type="button" data-planner="viandas" aria-haspopup="dialog" aria-controls="eventPlannerModal">
+            Planificar viandas
+          </button>
         </div>
       </article>
 
@@ -123,11 +101,12 @@
           <p id="serviceModalDescription"></p>
           <div id="serviceModalItems" class="service-modal-items"></div>
           <a class="btn btn-primary" href="#contacto" id="serviceModalCta">Consultar esta propuesta</a>
+          <button class="btn btn-primary" type="button" id="serviceModalConfirm" hidden>Listo, continuar</button>
         </div>
       </div>
     </div>
-    <button class="service-modal-arrow service-modal-prev" id="serviceModalPrev" type="button" aria-label="Servicio anterior">&#9664;</button>
-    <button class="service-modal-arrow service-modal-next" id="serviceModalNext" type="button" aria-label="Servicio siguiente">&#9654;</button>
+    <button class="service-modal-arrow service-modal-prev" id="serviceModalPrev" type="button" aria-label="Tipo de comida anterior">&#9664;</button>
+    <button class="service-modal-arrow service-modal-next" id="serviceModalNext" type="button" aria-label="Tipo de comida siguiente">&#9654;</button>
   </div>
 
   <!-- 4. PERFIL DEL CHEF -->
@@ -241,7 +220,7 @@
         <h3>¿Tenés una fecha en mente?</h3>
         <p>Escribinos por WhatsApp para coordinar una degustación o cotización rápida.</p>
         <form class="quick-event-inquiry" id="quickEventInquiry">
-          <label for="quickEventDate">Fecha del evento</label>
+          <label for="quickEventDate">Fecha del evento <span class="field-optional">(opcional)</span></label>
           <div class="quick-event-date-field">
             <input id="quickEventDate" name="eventDate" type="date" aria-describedby="quickEventInquiryHint">
             <button type="button" class="quick-event-date-calendar" id="quickEventCalendarButton" aria-label="Abrir calendario">
@@ -272,17 +251,54 @@
         <h2 id="eventPlannerTitle" tabindex="-1">Planificá tu evento</h2>
         <p id="eventPlannerDescription" class="event-planner-intro">Completá estos datos y te contactamos por WhatsApp con una propuesta.</p>
         <form class="event-planner" id="eventPlanner">
+          <input id="plannerService" name="plannerService" type="hidden" value="Eventos">
           <div class="event-planner-fields">
             <div class="event-planner-field">
-              <label for="eventDate">Fecha del evento <span aria-hidden="true">*</span></label>
+              <label for="eventDate"><span id="eventDateLabel">Fecha del evento</span> <span aria-hidden="true">*</span></label>
               <input id="eventDate" name="eventDate" type="date" required>
             </div>
-            <div class="event-planner-field">
-              <label for="guestCount">Cantidad de comensales <span aria-hidden="true">*</span></label>
-              <input id="guestCount" name="guestCount" type="number" min="1" step="1" placeholder="Ej.: 80" required>
+            <div class="event-planner-field event-planner-field-full" id="eventTimeFields">
+              <fieldset class="event-time-fieldset">
+                <legend>Horario del evento <span aria-hidden="true">*</span></legend>
+                <p class="menu-selection-hint">Usá formato de 24 horas o indicá AM/PM si preferís horario de 12 horas.</p>
+                <div class="event-time-options">
+                  <div class="event-time-entry">
+                    <div class="event-planner-field">
+                      <label for="eventStartTime">Hora de inicio <span aria-hidden="true">*</span></label>
+                      <input id="eventStartTime" name="eventStartTime" type="time" required>
+                    </div>
+                    <div class="event-planner-field">
+                      <label for="eventStartPeriod">AM/PM <span class="field-optional">(opcional)</span></label>
+                      <select id="eventStartPeriod" name="eventStartPeriod">
+                        <option value="">—</option>
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="event-time-entry">
+                    <div class="event-planner-field">
+                      <label for="eventEndTime">Hora de cierre <span aria-hidden="true">*</span></label>
+                      <input id="eventEndTime" name="eventEndTime" type="time" required>
+                    </div>
+                    <div class="event-planner-field">
+                      <label for="eventEndPeriod">AM/PM <span class="field-optional">(opcional)</span></label>
+                      <select id="eventEndPeriod" name="eventEndPeriod">
+                        <option value="">—</option>
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
             </div>
             <div class="event-planner-field">
-              <label for="eventType">Tipo de evento</label>
+              <label for="guestCount"><span id="guestCountLabel">Cantidad de comensales</span> <span aria-hidden="true">*</span></label>
+              <input id="guestCount" name="guestCount" type="number" min="1" step="1" placeholder="Ej.: 80" required>
+            </div>
+            <div class="event-planner-field" id="eventTypeField">
+              <label for="eventType">Tipo de evento <span class="field-optional">(opcional)</span></label>
               <select id="eventType" name="eventType">
                 <option value="">A definir</option>
                 <option value="Casamiento">Casamiento</option>
@@ -291,30 +307,80 @@
                 <option value="Otro">Otro</option>
               </select>
             </div>
-            <div class="event-planner-field">
-              <label for="eventMenu">¿Qué servicio te interesa?</label>
-              <select id="eventMenu" name="eventMenu">
-                <option value="">A definir</option>
-                <option value="Plato principal">Plato principal</option>
-                <option value="Salados y finger food">Salados y finger food</option>
-                <option value="Mesa dulce y pastelería">Mesa dulce y pastelería</option>
-                <option value="Viandas">Viandas</option>
-                <option value="Una propuesta combinada">Una propuesta combinada</option>
-              </select>
+            <div class="event-planner-field event-planner-field-full" id="mealTimesField">
+              <fieldset class="meal-times-fieldset">
+                <legend>¿En qué momento necesitás el servicio? <span class="field-optional">(opcional)</span></legend>
+                <p class="menu-selection-hint">Podés seleccionar más de una opción.</p>
+                <div class="meal-time-options">
+                  <label class="meal-time-option">
+                    <input type="checkbox" name="mealTimes" value="Desayuno">
+                    <span>Desayuno</span>
+                  </label>
+                  <label class="meal-time-option">
+                    <input type="checkbox" name="mealTimes" value="Almuerzo">
+                    <span>Almuerzo</span>
+                  </label>
+                  <label class="meal-time-option">
+                    <input type="checkbox" name="mealTimes" value="Coffee break">
+                    <span>Coffee break</span>
+                  </label>
+                  <label class="meal-time-option">
+                    <input type="checkbox" name="mealTimes" value="Cena">
+                    <span>Cena</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="event-planner-field event-planner-field-full" id="foodSelectionField">
+              <div class="food-menu" id="foodMenu">
+                <div class="food-menu-heading">
+                  <div>
+                    <h3 id="menuSelectionTitle">Comidas <span aria-hidden="true">*</span></h3>
+                    <p class="menu-selection-hint" id="menuSelectionHint">Elegí al menos una opción del menú.</p>
+                  </div>
+                  <p class="menu-selection-summary" id="menuSelectionSummary" aria-live="polite">Todavía no seleccionaste comidas.</p>
+                </div>
+                <button class="menu-selection-toggle" id="menuSelectionToggle" type="button" aria-haspopup="dialog" aria-controls="serviceModal">
+                  <span>Elegir comidas del menú</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+            <div class="event-planner-field event-planner-field-full" id="eventBeverageField">
+              <fieldset class="planner-service-fieldset">
+                <legend>¿Querés servicio de bebidas también? <span class="field-optional">(opcional)</span></legend>
+                <div class="planner-toggle-options">
+                  <label class="planner-toggle-option is-selected">
+                    <input type="radio" name="beverageService" value="no" checked>
+                    <span>No, gracias</span>
+                  </label>
+                  <label class="planner-toggle-option">
+                    <input type="radio" name="beverageService" value="yes">
+                    <span>Sí, incluir bebidas</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="beverage-menu" id="beverageMenu" hidden>
+                <p class="menu-selection-hint" id="beverageSelectionHint" tabindex="-1">
+                  <span id="beverageSelectionHintText">Elegí qué bebidas querés incluir en la propuesta.</span>
+                  <span id="beverageRequiredMarker" class="field-required" aria-hidden="true" hidden>*</span>
+                </p>
+                <div class="menu-selection-grid" id="beverageSelectionGrid"></div>
+              </div>
             </div>
             <div class="event-planner-field event-planner-field-full">
-              <label for="eventLocation">Localidad o lugar del evento</label>
-              <input id="eventLocation" name="eventLocation" type="text" autocomplete="address-level2" placeholder="Ej.: Palermo, CABA">
+              <label for="eventLocation"><span id="eventLocationLabel">Localidad o lugar del evento</span> <span aria-hidden="true">*</span></label>
+              <input id="eventLocation" name="eventLocation" type="text" autocomplete="address-level2" placeholder="Ej.: Palermo, CABA" required>
             </div>
             <div class="event-planner-field event-planner-field-full">
-              <label for="eventDetails">Detalles, preferencias o restricciones alimentarias</label>
+              <label for="eventDetails"><span id="eventDetailsLabel">Detalles, preferencias o restricciones alimentarias</span> <span class="field-optional">(opcional)</span></label>
               <textarea id="eventDetails" name="eventDetails" rows="3" placeholder="Contanos qué tenés en mente, si hay alergias o algún detalle importante."></textarea>
             </div>
           </div>
-          <p class="event-planner-required">* Campos obligatorios</p>
+          <p class="event-planner-required"><span aria-hidden="true">*</span> Campos obligatorios</p>
           <div class="event-planner-actions">
             <button class="btn btn-secondary event-planner-cancel" id="cancelEventPlanner" type="button">Ahora no</button>
-            <button type="submit" class="btn btn-whatsapp">Continuar por WhatsApp</button>
+            <button type="submit" class="btn btn-whatsapp" id="eventPlannerSubmit">Solicitar propuesta por WhatsApp</button>
           </div>
         </form>
       </div>
