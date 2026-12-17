@@ -407,7 +407,8 @@ const eventEndTime = document.getElementById('eventEndTime');
 const guestCountLabel = document.getElementById('guestCountLabel');
 const eventTypeField = document.getElementById('eventTypeField');
 const mealTimesField = document.getElementById('mealTimesField');
-const mealTimeOptions = eventPlanner.querySelectorAll('input[name="mealTimes"]');
+const mealTimeOptions = eventPlanner.querySelectorAll('.meal-time-option');
+const selectedMealTimes = new Set();
 const eventLocation = document.getElementById('eventLocation');
 const eventLocationLabel = document.getElementById('eventLocationLabel');
 const eventDetails = document.getElementById('eventDetails');
@@ -516,9 +517,19 @@ const renderBeverageSelection = () => {
   }));
 };
 
+// Un único estado (selectedMealTimes) manda sobre el aspecto de los botones
+const renderMealTimes = () => {
+  mealTimeOptions.forEach((option) => {
+    const isSelected = selectedMealTimes.has(option.dataset.meal);
+    option.classList.toggle('is-selected', isSelected);
+    option.setAttribute('aria-pressed', String(isSelected));
+  });
+};
+
 const openEventPlanner = (plannerType = 'eventos') => {
   eventPlannerOpener = document.activeElement;
   eventPlanner.reset();
+  selectedMealTimes.clear();
   selectedFoods.clear();
   selectedBeverages.clear();
   setEventDateMinimum();
@@ -553,9 +564,7 @@ const openEventPlanner = (plannerType = 'eventos') => {
   beverageMenu.hidden = true;
   beverageRequiredMarker.hidden = true;
   updatePlannerToggleStyles(beverageServiceOptions);
-  mealTimeOptions.forEach((option) => {
-    option.closest('.meal-time-option').classList.toggle('is-selected', option.checked);
-  });
+  renderMealTimes();
 
   eventPlannerModal.removeAttribute('inert');
   eventPlannerModal.classList.add('is-open');
@@ -600,8 +609,14 @@ openEventPlannerButtons.forEach((button) => {
 });
 
 menuSelectionToggle.addEventListener('click', openMenuSelection);
-mealTimeOptions.forEach((option) => option.addEventListener('change', () => {
-  option.closest('.meal-time-option').classList.toggle('is-selected', option.checked);
+mealTimeOptions.forEach((option) => option.addEventListener('click', () => {
+  const meal = option.dataset.meal;
+  if (selectedMealTimes.has(meal)) {
+    selectedMealTimes.delete(meal);
+  } else {
+    selectedMealTimes.add(meal);
+  }
+  renderMealTimes();
 }));
 
 const validateEventTimes = () => {
@@ -684,7 +699,8 @@ eventPlanner.addEventListener('submit', (event) => {
   });
   const guests = formData.get('guestCount');
   const eventType = formData.get('eventType') || 'A definir';
-  const mealTimes = formData.getAll('mealTimes');
+  const mealTimes = Array.from(mealTimeOptions, (option) => option.dataset.meal)
+    .filter((meal) => selectedMealTimes.has(meal));
   const eventLocation = formData.get('eventLocation');
   const eventDetails = formData.get('eventDetails');
   const optionalDetails = [

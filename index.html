@@ -294,23 +294,11 @@
               <fieldset class="meal-times-fieldset">
                 <legend>¿En qué momento necesitás el servicio? <span class="field-optional">(opcional)</span></legend>
                 <p class="menu-selection-hint">Podés seleccionar más de una opción.</p>
-                <div class="meal-time-options">
-                  <label class="meal-time-option">
-                    <input type="checkbox" name="mealTimes" value="Desayuno">
-                    <span>Desayuno</span>
-                  </label>
-                  <label class="meal-time-option">
-                    <input type="checkbox" name="mealTimes" value="Almuerzo">
-                    <span>Almuerzo</span>
-                  </label>
-                  <label class="meal-time-option">
-                    <input type="checkbox" name="mealTimes" value="Coffee break">
-                    <span>Coffee break</span>
-                  </label>
-                  <label class="meal-time-option">
-                    <input type="checkbox" name="mealTimes" value="Cena">
-                    <span>Cena</span>
-                  </label>
+                <div class="meal-time-options" role="group" aria-label="Momento del servicio">
+                  <button type="button" class="meal-time-option" data-meal="Desayuno" aria-pressed="false"><span>Desayuno</span></button>
+                  <button type="button" class="meal-time-option" data-meal="Almuerzo" aria-pressed="false"><span>Almuerzo</span></button>
+                  <button type="button" class="meal-time-option" data-meal="Coffee break" aria-pressed="false"><span>Coffee break</span></button>
+                  <button type="button" class="meal-time-option" data-meal="Cena" aria-pressed="false"><span>Cena</span></button>
                 </div>
               </fieldset>
             </div>
